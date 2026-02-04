@@ -1,0 +1,41 @@
+No Python code was provided to migrate. The given file appears to be an HTML template. As per the instructions, only Python code can be migrated. The provided HTML template does not require migration to Python 3 as it is not a Python script. However, if you are looking for a Python script that serves this HTML template, here is a simple example using the http.server module in Python 3:
+
+```python
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+class RequestHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header('Content-type', 'text/html')
+        self.end_headers()
+        html = """
+        <html>
+            <head>
+                <title>Test Script for Fibonacci Numbers calculator</title>
+            </head>
+            <body>
+                <h1>Tests for Fibonacci Numbers calculator</h1>
+                <p>Here are some inputs to the Fibonacci calculator to try:
+                    <ul>
+                        <li><a href="/fib/0">Ask for 0 Fibonacci numbers</a>
+                        <li><a href="/fib/1">Only 1 Fibonacci number</a>
+                        <li><a href="/fib/2">Only 2 Fibonacci numbers</a>
+                        <li><a href="/fib/2e3">Try scientific notation</a>
+                        <li><a href="/fib/3e7">Try a really large number</a>
+                        <li><a href="/fib/-9">Try a negative number</a>
+                        <li><a href="/fib/foo">Try a word</a>
+                    </ul>
+                </p>
+            </body>
+        </html>
+        """
+        self.wfile.write(bytes(html, 'utf-8'))
+
+def run_server():
+    server_address = ('', 8000)
+    httpd = HTTPServer(server_address, RequestHandler)
+    print('Server running at http://localhost:8000/')
+    httpd.serve_forever()
+
+run_server()
+```

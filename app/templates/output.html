@@ -1,0 +1,31 @@
+No Python code was provided to migrate. The given code is HTML and does not require migration to Python 3. However, if you are looking to use this HTML template in a Python 3 application, it can be used as is with a Python 3 web framework such as Flask. 
+
+If you are looking for a Python script to render this template, here is a simple example using Flask:
+
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+template = """
+<html>
+    <head>
+        <title>Fibonacci Numbers</title>
+    </head>
+    <body>
+        <h1>Fibonacci Numbers web app</h1>
+        <p><font size="3" color="red">{{ msg }}</font></p>
+        <p>First {{ num }} Fibonacci numbers:</p>
+        <p>{{ list }}</p>
+    </body>
+</html>
+"""
+
+@app.route("/")
+def index():
+    msg = "Hello, World!"
+    num = 10
+    list = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+    return render_template_string(template, msg=msg, num=num, list=list)
+
+if __name__ == "__main__":
+    app.run()
