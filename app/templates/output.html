@@ -1,0 +1,17 @@
+No Python code was provided to migrate. The given code is HTML and does not require migration to Python 3. However, if you are looking to render this HTML template in a Python 3 application, you would typically use a templating engine like Jinja2. Here is an example of how you might use this template in a Python 3 application using Flask:
+
+```python
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    msg = "Hello, World!"
+    num = 10
+    list = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+    return render_template('output.html', msg=msg, num=num, list=list)
+
+if __name__ == '__main__':
+    app.run()
+```
